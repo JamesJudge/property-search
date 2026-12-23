@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
+import { Poppins } from "next/font/google";
 import "./globals.css";
+import { AuthProvider } from "@/context/auth";
+import AuthButtons from "@/components/ui/auth-buttons";
+import { HomeIcon } from "lucide-react";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
@@ -20,10 +19,25 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="en" 
+      className={`${poppins.className} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <AuthProvider>
+          <nav className="bg-sky-950 text-white p-5 h-24 flex items-center justify-between">
+            <div><Link href="/" className="text-3xl tracking-widest flex gap-2 items-center uppercase">
+              <HomeIcon/>
+              <span>Fire Homes</span>
+            </Link></div>
+            <div className="space-x-4 flex gap-6 items-center">
+              <Link href="/property-search" className="uppercase tracking-widest hover:text-sky-300">Property Search</Link>
+              <AuthButtons />
+              
+            </div>
+          </nav>
+          {children}
+        </AuthProvider>
+      </body>
     </html>
   );
 }
