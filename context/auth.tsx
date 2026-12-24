@@ -3,7 +3,7 @@
 import { auth } from '@/firebase/client';
 import { GoogleAuthProvider, ParsedToken, signInWithPopup, User } from 'firebase/auth';
 import { createContext, useContext, useState, useEffect } from "react";
-import { setToken } from './actions';
+import { setToken, removeToken } from './actions';
 
 type AuthContextType = {
   user: User | null;
@@ -28,10 +28,12 @@ export const AuthProvider = ({children}: {children: React.ReactNode}) => {
                 const token = tokenResult.token;
                 const refreshToken = user.refreshToken;
                 const claims = tokenResult.claims as ParsedToken;
-                setCustomClaims(claims);
+                setCustomClaims(claims ?? null);
                 if(token && refreshToken){
                     setToken({token, refreshToken});
                 }
+            }else{
+                await removeToken();
             }
         });
         return () => unsubscribe();

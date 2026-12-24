@@ -32,7 +32,7 @@ export default function AuthButtons() {
                         {auth.customClaims?.admin ? (
                             <>
                             <DropdownMenuItem className="cursor-pointer">
-                                <Link href="/dashboard">Admin Dashboard</Link>
+                                <Link href="/admin-dashboard">Admin Dashboard</Link>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             </>
@@ -40,9 +40,11 @@ export default function AuthButtons() {
                         <DropdownMenuItem className="cursor-pointer">
                             <Link href="/my-account">My Account</Link>
                         </DropdownMenuItem>
+                        {!auth.customClaims?.admin ? (
                         <DropdownMenuItem className="cursor-pointer">
                             <Link href="/favorites">Favorites</Link>
                         </DropdownMenuItem>
+                        ) : null}
                         <DropdownMenuSeparator />
                         <DropdownMenuItem className="cursor-pointer" onClick={async () => await auth.logOut()}>
                             Logout

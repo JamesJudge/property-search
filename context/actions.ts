@@ -2,6 +2,18 @@
 import { auth } from '@/firebase/server';
 import { cookies } from 'next/headers';
 
+export const removeToken = async () => {
+    try{
+        const cookieStore = await cookies();
+        cookieStore.delete("firebaseAuthToken");
+        cookieStore.delete("firebaseAuthRefreshToken");
+    }catch(e){
+        console.error("Error removing token:", e);
+    }
+    
+}
+
+
 export const setToken = async ({token, refreshToken}: { token: string; refreshToken: string }) => {
 
     try{
