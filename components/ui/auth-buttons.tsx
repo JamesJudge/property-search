@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 
 export default function AuthButtons() {
     const auth = useAuth();
-    
+
     return (
         <div>
             {auth?.user ? (
@@ -30,13 +30,20 @@ export default function AuthButtons() {
                         </DropdownMenuGroup>
                         <DropdownMenuSeparator />
                         {auth.customClaims?.admin ? (
+                            <>
                             <DropdownMenuItem className="cursor-pointer">
                                 <Link href="/dashboard">Admin Dashboard</Link>
                             </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            </>
                         ) : null}
                         <DropdownMenuItem className="cursor-pointer">
-                            <Link href="/profile">Profile</Link>
+                            <Link href="/my-account">My Account</Link>
                         </DropdownMenuItem>
+                        <DropdownMenuItem className="cursor-pointer">
+                            <Link href="/favorites">Favorites</Link>
+                        </DropdownMenuItem>
+                        <DropdownMenuSeparator />
                         <DropdownMenuItem className="cursor-pointer" onClick={async () => await auth.logOut()}>
                             Logout
                         </DropdownMenuItem>

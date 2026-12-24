@@ -3,6 +3,7 @@ import { auth } from '@/firebase/server';
 import { cookies } from 'next/headers';
 
 export const setToken = async ({token, refreshToken}: { token: string; refreshToken: string }) => {
+
     try{
         const verifiedToken = await auth.verifyIdToken(token);
         if(!verifiedToken){
@@ -23,6 +24,7 @@ export const setToken = async ({token, refreshToken}: { token: string; refreshTo
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
         });
+
     }catch(e){
         console.error("Error setting token:", e);
     }
