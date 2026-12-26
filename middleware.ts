@@ -14,14 +14,25 @@ export async function middleware(request: NextRequest) {
     const token = cookieStore.get("firebaseAuthToken")?.value;
     const refreshToken = cookieStore.get("firebaseAuthRefreshToken")?.value;
 
-    if(!token || !refreshToken){
+    if(!token || token == "" || !refreshToken){
         // If the user is not authenticated, redirect to the login page
+        console.log("No valid token");
         return NextResponse.redirect(new URL("/login", request.url));
     }
 
     const decodedToken = decodeJwt(token);
+    
     if(request.url.indexOf('admin') > -1){
         if(!decodedToken.admin){
+            return NextResponse.redirect(new URL("/", request.url));
+        }
+    }
+
+    if(request.nextUrl.pathname.startsWith('/login')){
+        console.log("On login page");
+        if(!!decodedToken.admin){
+            return NextResponse.redirect(new URL("/admin-dashboard", request.url));
+        }else{
             return NextResponse.redirect(new URL("/", request.url));
         }
     }
@@ -31,5 +42,5 @@ export async function middleware(request: NextRequest) {
 }   
 
 export const config = {
-    matcher: ["/my-account", "/favorites", "/admin-dashboard"],
+    matcher: ["/admin-dashboard","/admin-dashboard/:path*"],
 };

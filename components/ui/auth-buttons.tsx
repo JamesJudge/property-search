@@ -5,9 +5,11 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 import { Button } from '@/components/ui/button';
+import { useRouter } from 'next/navigation';
 
 export default function AuthButtons() {
     const auth = useAuth();
+    const router = useRouter();
 
     return (
         <div>
@@ -46,7 +48,7 @@ export default function AuthButtons() {
                         </DropdownMenuItem>
                         ) : null}
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem className="cursor-pointer" onClick={async () => await auth.logOut()}>
+                        <DropdownMenuItem className="cursor-pointer" onClick={async () => {await auth.logOut(); router.refresh()}}>
                             Logout
                         </DropdownMenuItem>
                     </DropdownMenuContent>

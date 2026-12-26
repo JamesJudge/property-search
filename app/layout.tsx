@@ -5,6 +5,7 @@ import "./globals.css";
 import { AuthProvider } from "@/context/auth";
 import AuthButtons from "@/components/ui/auth-buttons";
 import { HomeIcon } from "lucide-react";
+import { Toaster } from "@/components/ui/sonner";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </nav>
           {children}
+          <Toaster richColors closeButton/>
         </AuthProvider>
       </body>
     </html>
