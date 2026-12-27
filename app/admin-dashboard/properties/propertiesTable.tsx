@@ -1,8 +1,9 @@
+import PropertyStatusBadge from "@/components/property-status-badge";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell, TableFooter } from "@/components/ui/table";
 import { getProperties } from "@/data/properties";
 import { formatCurrency } from "@/lib/utils";
-import { PencilIcon } from "lucide-react";
+import { EyeIcon, PencilIcon } from "lucide-react";
 import Link from "next/link";
 
 export default async function PropertiesTable({page = 1, pageSize = 10}:{page?: number; pageSize: number;}) {
@@ -50,8 +51,19 @@ export default async function PropertiesTable({page = 1, pageSize = 10}:{page?: 
                             <TableRow key={property.id}>
                                 <TableCell>{address}</TableCell>
                                 <TableCell>{formatCurrency(property.price)}</TableCell>
-                                <TableCell>{property.status.replaceAll("-"," ").toUpperCase()}</TableCell>
-                                <TableCell><Button variant={'outline'} size={'sm'}><Link href={`/admin-dashboard/properties/edit/${property.id}`}><PencilIcon/></Link></Button></TableCell>
+                                <TableCell><PropertyStatusBadge status={property.status}/></TableCell>
+                                <TableCell className="flex justify-end gap-1">
+                                    <Button variant={'outline'} size={'sm'}>
+                                        <Link href={`/property/${property.id}`}>
+                                            <EyeIcon/>
+                                        </Link>
+                                    </Button>
+                                    <Button variant={'outline'} size={'sm'}>
+                                        <Link href={`/admin-dashboard/properties/edit/${property.id}`}>
+                                            <PencilIcon/>
+                                        </Link>
+                                    </Button>
+                                </TableCell>
                             </TableRow>
                         )
                     })}
@@ -60,7 +72,7 @@ export default async function PropertiesTable({page = 1, pageSize = 10}:{page?: 
                     <TableRow>
                         <TableCell colSpan={4} className="text-center">
                             {Array.from({length: totalPages}).map((_,i)=>(
-                                <Button key={i} variant={page==(i+1)?'secondary':''} className={'mx-1'}>
+                                <Button key={i} variant={page==(i+1)?'secondary':'default'} className={'mx-1'}>
                                     <Link href={`/admin-dashboard/properties?page=${i+1}&pageSize=${pageSize}`}>{i+1}</Link>
                                 </Button>
                             ))}

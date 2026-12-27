@@ -12,3 +12,13 @@ export const propertyDataSchema = z.object({
     bathrooms: z.coerce.number().min(0,"Bathrooms must be 0 or greater number"),
     status: z.enum(["draft","for-sale","withdrawn","sold"]),
 });
+
+export const propertyImagesSchema = z.object({
+    images: z.array(z.object({
+        id: z.string(),
+        url: z.string(),
+        file: z.instanceof(File).optional(),
+    }))
+});
+
+export const propertySchema = propertyDataSchema.and(propertyImagesSchema);

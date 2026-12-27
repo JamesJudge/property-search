@@ -1,4 +1,4 @@
-import ContinueWithGoogleButton from '@/components/ui/continue-with-google-button';
+import ContinueWithGoogleButton from '@/components/continue-with-google-button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/dist/client/link';
 import { Button } from '@/components/ui/button';

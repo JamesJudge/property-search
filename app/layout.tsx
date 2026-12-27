@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/auth";
-import AuthButtons from "@/components/ui/auth-buttons";
+import AuthButtons from "@/components/auth-buttons";
 import { HomeIcon } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
 

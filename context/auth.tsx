@@ -4,6 +4,7 @@ import { auth } from '@/firebase/client';
 import { GoogleAuthProvider, ParsedToken, signInWithPopup, User } from 'firebase/auth';
 import { createContext, useContext, useState, useEffect } from "react";
 import { setToken, removeToken } from './actions';
+import { useRouter } from 'next/navigation';
 
 type AuthContextType = {
   user: User | null;
@@ -18,6 +19,7 @@ const authContext = createContext<AuthContextType | null>(null);
 export const AuthProvider = ({children}: {children: React.ReactNode}) => {
     const [currentUser, setUser] = useState<User | null>(null);
     const [customClaims, setCustomClaims] = useState<ParsedToken | null>(null);
+    const router = useRouter();
     
     useEffect(() => {
         const unsubscribe = auth.onAuthStateChanged(async(user) => {
@@ -46,9 +48,10 @@ export const AuthProvider = ({children}: {children: React.ReactNode}) => {
     }
 
     const loginWithGoogle = async () => {
+        
         const provider = new GoogleAuthProvider();
         await signInWithPopup(auth, provider);
-
+        router.refresh();
     }
 
     return (

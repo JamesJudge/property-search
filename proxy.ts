@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { decodeJwt } from "jose";
 
 export async function proxy(request: NextRequest) {
+    console.log('Hit proxy');
     const url = new URL(request.url);
     
     if(request.method === "POST"){
@@ -17,7 +18,11 @@ export async function proxy(request: NextRequest) {
     if(!token || token == "" || !refreshToken){
         // If the user is not authenticated, redirect to the login page
         console.log("No valid token");
-        return NextResponse.redirect(new URL("/login", request.url));
+        if(!request.nextUrl.pathname.startsWith('/login')){
+            return NextResponse.redirect(new URL("/login", request.url));
+        }else{
+            return NextResponse.next();
+        }
     }
 
     const decodedToken = decodeJwt(token);
@@ -42,5 +47,5 @@ export async function proxy(request: NextRequest) {
 }   
 
 export const config = {
-    matcher: ["/admin-dashboard","/admin-dashboard/:path*"],
+    matcher: ["/admin-dashboard","/admin-dashboard/:path*","/login"],
 };

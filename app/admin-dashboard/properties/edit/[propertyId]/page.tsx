@@ -39,7 +39,20 @@ export default async function EditPropertyPage({params}:{params:Promise<any>}){
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <EditPropertyForm id={property.id} address1={property.address1} address2={property.address2} city={property.city} state={property.state} zip={property.zip} price={property.price} bedrooms={property.bedrooms} bathrooms={property.bathrooms} description={property.description} status={property.status} />
+                    <EditPropertyForm 
+                    id={property.id} 
+                    address1={property.address1} 
+                    address2={property.address2} 
+                    city={property.city} 
+                    state={property.state} 
+                    zip={property.zip} 
+                    price={property.price} 
+                    bedrooms={property.bedrooms} 
+                    bathrooms={property.bathrooms} 
+                    description={property.description} 
+                    status={property.status} 
+                    images={property.images || []}
+                    />
                 </CardContent>
             </Card>
         </div>

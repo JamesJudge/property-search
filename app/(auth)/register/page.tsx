@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import ContinueWithGoogleButton from "@/components/ui/continue-with-google-button";
+import ContinueWithGoogleButton from "@/components/continue-with-google-button";
 import { Button } from "@/components/ui/button";
 
 export default function RegisterPage() {

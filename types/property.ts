@@ -12,4 +12,5 @@ export type Property = {
     bathrooms: number;
     description: string;
     status: propertyStatus;
+    images: string[];
 }

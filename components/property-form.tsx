@@ -1,13 +1,13 @@
 "use client"
 import { toast } from "sonner";
-import { propertyDataSchema } from "@/validation/propertySchema";
+import { propertySchema } from "@/validation/propertySchema";
 import { Form, useForm, Controller } from "react-hook-form";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Field, FieldGroup, FieldLabel, FieldError } from "./field";
-import { Input } from "./input";
-import { Button } from "./button"
-import { InputGroup, InputGroupAddon, InputGroupText, InputGroupTextarea } from "./input-group";
+import { Field, FieldGroup, FieldLabel, FieldError } from "./ui/field";
+import { Input } from "./ui/input";
+import { Button } from "./ui/button"
+import { InputGroup, InputGroupAddon, InputGroupText, InputGroupTextarea } from "./ui/input-group";
 import {
   Select,
   SelectContent,
@@ -18,16 +18,17 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { RefreshCw } from "lucide-react";
+import MultiImageUpoader, { ImageUpload } from "./multi-image-uploader";
 
 
 type Props = {
     submitButtonLabel: React.ReactNode;
-    handleSubmit: (data: z.infer<typeof propertyDataSchema>) => void;
-    defaultValues?: z.infer<typeof propertyDataSchema>;
+    handleSubmit: (data: z.infer<typeof propertySchema>) => void;
+    defaultValues?: z.infer<typeof propertySchema>;
 }
 
 export default function PropertyForm({handleSubmit, submitButtonLabel, defaultValues}:Props){
-    const combinedDefaultValues:z.infer<typeof propertyDataSchema> = {
+    const combinedDefaultValues:z.infer<typeof propertySchema> = {
         ...{
             address1: "",
             address2: "",
@@ -39,11 +40,12 @@ export default function PropertyForm({handleSubmit, submitButtonLabel, defaultVa
             bedrooms: 0,
             bathrooms: 0,
             status: "draft",
+            images: []
         },
         ...defaultValues
     }
-    const form = useForm<z.infer<typeof propertyDataSchema>>({
-        resolver: zodResolver(propertyDataSchema),
+    const form = useForm<z.infer<typeof propertySchema>>({
+        resolver: zodResolver(propertySchema),
         defaultValues: combinedDefaultValues,
     })        
     
@@ -353,17 +355,44 @@ export default function PropertyForm({handleSubmit, submitButtonLabel, defaultVa
                                     </Field>
                                 )}
                             />
-                            <Field orientation="horizontal">
-                                <Button type="button" variant="outline" onClick={form.reset}>
-                                    <RefreshCw />Reset Form
-                                </Button>
-                                <Button type="button" form="propertyForm" onClick={form.handleSubmit(handleSubmit)} disabled={form.formState.isSubmitting}>
-                                    { submitButtonLabel }
-                                </Button>
-                            </Field>
+                            
                         </FieldGroup>
-                        
                     </div>
+                </div>
+                
+                <Controller
+                    name="images"
+                    control={form.control}
+                    render={({ field, fieldState }) => (
+                        <Field data-invalid={fieldState.invalid}>
+                        <MultiImageUpoader 
+                            onImageChange={(images: ImageUpload[])=>{
+                                form.setValue('images',images);
+                            }} 
+                            images={field.value}
+                            urlFormatter={(image)=>{
+                                if(!image.file){
+                                    const url = `https://firebasestorage.googleapis.com/v0/b/property-search-d3738.firebasestorage.app/o/${encodeURIComponent(image.url)}?alt=media`;
+                                    console.log(url);
+                                    return url;
+                                }
+                                return image.url
+                            }}
+                            />
+                        {fieldState.invalid && (
+                            <FieldError errors={[fieldState.error]} />
+                        )}
+                        </Field>
+                    )}
+                />
+                
+                <div className=" flex justify-between w-full max-w-lg m-auto">
+                    <Button type="button" variant="outline" onClick={form.reset}>
+                        <RefreshCw />Reset Form
+                    </Button>
+                    <Button type="button" form="propertyForm" onClick={form.handleSubmit(handleSubmit)} disabled={form.formState.isSubmitting}>
+                        { submitButtonLabel }
+                    </Button>
                 </div>
             </form>
         
