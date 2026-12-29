@@ -2,12 +2,13 @@
 import { toast } from "sonner";
 import { propertySchema } from "@/validation/propertySchema";
 import { Form, useForm, Controller } from "react-hook-form";
+import { Field, FieldGroup, FieldLabel, FieldError } from "./ui/field";
+import { InputGroup, InputGroupAddon, InputGroupText, InputGroupTextarea } from "./ui/input-group";
+import { Input } from "./ui/input";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Field, FieldGroup, FieldLabel, FieldError } from "./ui/field";
-import { Input } from "./ui/input";
 import { Button } from "./ui/button"
-import { InputGroup, InputGroupAddon, InputGroupText, InputGroupTextarea } from "./ui/input-group";
+
 import {
   Select,
   SelectContent,
@@ -44,7 +45,11 @@ export default function PropertyForm({handleSubmit, submitButtonLabel, defaultVa
         },
         ...defaultValues
     }
-    const form = useForm<z.infer<typeof propertySchema>>({
+    
+    
+    type FormInput = z.input<typeof propertySchema>;
+    type FormOutput = z.output<typeof propertySchema>;
+    const form = useForm<FormInput, unknown, FormOutput>({
         resolver: zodResolver(propertySchema),
         defaultValues: combinedDefaultValues,
     })        
@@ -111,7 +116,7 @@ export default function PropertyForm({handleSubmit, submitButtonLabel, defaultVa
     ]
 
     return(
-            <form id="propertyForm" onSubmit={handleSubmit}>
+            <form id="propertyForm" onSubmit={form.handleSubmit(handleSubmit)}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <FieldGroup aria-disabled={form.formState.isSubmitting}>
@@ -273,8 +278,14 @@ export default function PropertyForm({handleSubmit, submitButtonLabel, defaultVa
                                     </FieldLabel>
                                     <Input
                                         {...field}
+                                        type="number"
+                                        value={
+                                            typeof field.value === "number" || typeof field.value === "string"
+                                            ? field.value
+                                            : ""
+                                        }
                                         id="price"
-                                        aria-invalid={fieldState.invalid}
+                                        aria-invalid={!!fieldState.invalid}
                                         placeholder="Price"
                                     />
                                     {fieldState.invalid && (
@@ -294,6 +305,12 @@ export default function PropertyForm({handleSubmit, submitButtonLabel, defaultVa
                                     </FieldLabel>
                                     <Input
                                         {...field}
+                                        type="number"
+                                        value={
+                                            typeof field.value === "number" || typeof field.value === "string"
+                                            ? field.value
+                                            : ""
+                                        }
                                         id="bedrooms"
                                         aria-invalid={fieldState.invalid}
                                         placeholder="Number of Bedrooms"
@@ -315,6 +332,12 @@ export default function PropertyForm({handleSubmit, submitButtonLabel, defaultVa
                                     </FieldLabel>
                                     <Input
                                         {...field}
+                                        
+                                        value={
+                                            typeof field.value === "number" || typeof field.value === "string"
+                                            ? field.value
+                                            : ""
+                                        }
                                         id="bathrooms"
                                         aria-invalid={fieldState.invalid}
                                         placeholder="Number of Bathrooms"
@@ -345,7 +368,7 @@ export default function PropertyForm({handleSubmit, submitButtonLabel, defaultVa
                                         />
                                         <InputGroupAddon align="block-end">
                                             <InputGroupText className="tabular-nums">
-                                                {field.value?.length?field.value?.length:0}/1000 characters
+                                                {field.value?.length?field.value?.length:0}/5000 characters
                                             </InputGroupText>
                                         </InputGroupAddon>
                                     </InputGroup>
@@ -387,7 +410,7 @@ export default function PropertyForm({handleSubmit, submitButtonLabel, defaultVa
                 />
                 
                 <div className=" flex justify-between w-full max-w-lg m-auto">
-                    <Button type="button" variant="outline" onClick={form.reset}>
+                    <Button type="button" variant="outline" onClick={()=>form.reset}>
                         <RefreshCw />Reset Form
                     </Button>
                     <Button type="button" form="propertyForm" onClick={form.handleSubmit(handleSubmit)} disabled={form.formState.isSubmitting}>

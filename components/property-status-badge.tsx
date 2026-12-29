@@ -15,11 +15,11 @@ const variantName:{[key:string]:"primary" | "destructive" | "secondary" | "succe
     "sold": "success",
 }
 
-export default function PropertyStatusBadge({status}:{status:propertyStatus}){
+export default function PropertyStatusBadge({status, className}:{status:propertyStatus, className:string}, ){
     const label = statusLabel[status];
     const variant = variantName[status];
     
     return (
-        <Badge variant={variant}>{label}</Badge>
+        <Badge variant={variant} className={className}>{label}</Badge>
     );
 }

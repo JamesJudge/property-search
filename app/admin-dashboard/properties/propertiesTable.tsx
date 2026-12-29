@@ -51,7 +51,7 @@ export default async function PropertiesTable({page = 1, pageSize = 10}:{page?: 
                             <TableRow key={property.id}>
                                 <TableCell>{address}</TableCell>
                                 <TableCell>{formatCurrency(property.price)}</TableCell>
-                                <TableCell><PropertyStatusBadge status={property.status}/></TableCell>
+                                <TableCell><PropertyStatusBadge status={property.status} className=""/></TableCell>
                                 <TableCell className="flex justify-end gap-1">
                                     <Button variant={'outline'} size={'sm'}>
                                         <Link href={`/property/${property.id}`}>

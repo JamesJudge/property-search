@@ -5,3 +5,8 @@ export const formatCurrency = (amount: number, currency = 'USD', locale = 'en-US
     currency,
   }).format(amount);
 };
+
+export const urlFormatter = (url:string) => {
+    console.log(`https://firebasestorage.googleapis.com/v0/b/property-search-d3738.firebasestorage.app/o/${encodeURIComponent(url)}?alt=media`);
+    return `https://firebasestorage.googleapis.com/v0/b/property-search-d3738.firebasestorage.app/o/${encodeURIComponent(url)}?alt=media`;
+}

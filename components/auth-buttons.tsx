@@ -56,7 +56,7 @@ export default function AuthButtons() {
             ) : (
                 <div className="flex gap-2 items-center">
                     <Link href="/login" className="hover:text-sky-300 uppercase tracking-widest ">Login</Link>
-                    <div className="h-8 w-[1px] bg-white/50"/>
+                    <div className="h-8 w-px bg-white/50"/>
                     <Link href="/register" className="hover:text-sky-300 uppercase tracking-widest">Register</Link>
                 </div>
             )}

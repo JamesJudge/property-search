@@ -6,7 +6,8 @@ import { propertySchema } from "@/validation/propertySchema";
 import PropertyForm from "@/components/property-form";
 import { PlusCircleIcon } from "lucide-react";
 import { useAuth } from "@/context/auth";
-import { saveNewProperty, savePropertyImages } from "./actions";
+import { saveNewProperty } from "./actions";
+import { savePropertyImages } from "../actions";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { ref, uploadBytesResumable, UploadTask } from "firebase/storage";
@@ -41,7 +42,7 @@ export default function NewPropertyForm(){
         const paths:string[] = [];
         images.forEach((image,index)=>{
             if(!!image.file){
-                const path = `/property/${response.propertyId}/${Date.now()}-${index}-${image.file.name}`;
+                const path = `property/${response.propertyId}/${Date.now()}-${index}-${image.file.name}`;
                 paths.push(path);
                 const storageRef = ref(storage, path);
                 uploadTasks.push(uploadBytesResumable(storageRef, image.file));
