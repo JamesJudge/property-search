@@ -29,7 +29,7 @@ export async function proxy(request: NextRequest) {
     
     if(request.url.indexOf('admin') > -1){
         if(!decodedToken.admin){
-            return NextResponse.redirect(new URL("/", request.url));
+            return NextResponse.redirect(new URL("/property-search", request.url));
         }
     }
 
@@ -38,14 +38,18 @@ export async function proxy(request: NextRequest) {
         if(!!decodedToken.admin){
             return NextResponse.redirect(new URL("/admin-dashboard", request.url));
         }else{
-            return NextResponse.redirect(new URL("/", request.url));
+            return NextResponse.redirect(new URL("/property-search", request.url));
         }
     }
 
+    if(request.nextUrl.pathname == '/' || request.nextUrl.pathname == ''){
+        return NextResponse.redirect(new URL("/property-search", request.url));
+    }
+    console.log(request.nextUrl.pathname);
     // If the user is authenticated, allow access to the requested page
     return NextResponse.next();
 }   
 
 export const config = {
-    matcher: ["/admin-dashboard","/admin-dashboard/:path*","/login"],
+    matcher: ["/admin-dashboard","/admin-dashboard/:path*","/login", "/"],
 };
